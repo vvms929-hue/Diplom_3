@@ -50,9 +50,9 @@ class MainPage(BasePage):
     def add_ingredient_to_burger(self, section):
         self.drag_and_drop(self.get_ingredient(section), self.find_visible(MainPageLocators.BURGER_BASKET))
 
-    @allure.step("Ждём, что счётчик ингредиента из раздела «{section}» станет {expected}")
-    def wait_ingredient_counter(self, section, expected):
-        self.wait().until(lambda driver: self.get_ingredient_counter(section) == expected)
+    @allure.step("Ждём, что счётчик ингредиента из раздела «{section}» изменится (было {previous})")
+    def wait_ingredient_counter_changed(self, section, previous):
+        self.wait().until(lambda driver: self.get_ingredient_counter(section) != previous)
         return self.get_ingredient_counter(section)
 
     @allure.step("Оформляем заказ и получаем его номер")

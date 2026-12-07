@@ -18,7 +18,7 @@ class TestOrderFeed:
         main_page.make_order()
         main_page.click_feed_link()
 
-        assert feed_page.wait_total_counter_greater(total_before) > total_before
+        assert feed_page.wait_total_counter_changed(total_before) > total_before
 
     @allure.title("При создании заказа счётчик «Выполнено за сегодня» увеличивается")
     def test_new_order_increases_today_counter(self, logged_in_driver):
@@ -31,7 +31,7 @@ class TestOrderFeed:
         main_page.make_order()
         main_page.click_feed_link()
 
-        assert feed_page.wait_today_counter_greater(today_before) > today_before
+        assert feed_page.wait_today_counter_changed(today_before) > today_before
 
     @allure.title("Номер нового заказа появляется в разделе «В работе»")
     def test_new_order_appears_in_progress(self, logged_in_driver):

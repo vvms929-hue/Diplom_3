@@ -63,6 +63,9 @@ class BasePage:
 
     def wait_url(self, url):
         self.wait().until(expected_conditions.url_to_be(url))
+
+    @allure.step("Получаем адрес текущей страницы")
+    def get_current_url(self):
         return self.driver.current_url
 
     def wait_modal_closed(self):

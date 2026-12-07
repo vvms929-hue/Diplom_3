@@ -16,8 +16,8 @@ class TestMainFunctionality:
 
         main_page.click_constructor_link()
 
-        assert main_page.wait_url(Urls.MAIN) == Urls.MAIN
         assert main_page.is_constructor_opened()
+        assert main_page.get_current_url() == Urls.MAIN
 
     @allure.title("Клик на «Лента заказов» открывает ленту заказов")
     def test_click_feed_opens_feed(self, driver):
@@ -25,8 +25,8 @@ class TestMainFunctionality:
 
         feed_page.click_feed_link()
 
-        assert feed_page.wait_url(Urls.FEED) == Urls.FEED
         assert feed_page.is_feed_opened()
+        assert feed_page.get_current_url() == Urls.FEED
 
     @allure.title("Клик на ингредиент открывает окно с его деталями")
     def test_click_ingredient_opens_details(self, driver):
@@ -42,7 +42,6 @@ class TestMainFunctionality:
     def test_close_ingredient_details_by_cross(self, driver):
         main_page = MainPage(driver)
         main_page.click_ingredient(Ingredients.BUN)
-        main_page.is_ingredient_modal_opened()
 
         main_page.close_modal()
 
@@ -56,8 +55,8 @@ class TestMainFunctionality:
     )
     def test_add_ingredient_increases_counter(self, driver, section, added_count):
         main_page = MainPage(driver)
-        expected_counter = main_page.get_ingredient_counter(section) + added_count
+        counter_before = main_page.get_ingredient_counter(section)
 
         main_page.add_ingredient_to_burger(section)
 
-        assert main_page.wait_ingredient_counter(section, expected_counter) == expected_counter
+        assert main_page.wait_ingredient_counter_changed(section, counter_before) == counter_before + added_count

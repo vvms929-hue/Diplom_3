@@ -27,14 +27,14 @@ class FeedPage(BasePage):
     def get_today_counter(self):
         return self._get_counter(FeedPageLocators.TODAY_COUNTER)
 
-    @allure.step("Ждём, что счётчик «Выполнено за всё время» станет больше {previous}")
-    def wait_total_counter_greater(self, previous):
-        self.wait(30).until(lambda driver: self.get_total_counter() > previous)
+    @allure.step("Ждём, что счётчик «Выполнено за всё время» изменится (было {previous})")
+    def wait_total_counter_changed(self, previous):
+        self.wait(30).until(lambda driver: self.get_total_counter() != previous)
         return self.get_total_counter()
 
-    @allure.step("Ждём, что счётчик «Выполнено за сегодня» станет больше {previous}")
-    def wait_today_counter_greater(self, previous):
-        self.wait(30).until(lambda driver: self.get_today_counter() > previous)
+    @allure.step("Ждём, что счётчик «Выполнено за сегодня» изменится (было {previous})")
+    def wait_today_counter_changed(self, previous):
+        self.wait(30).until(lambda driver: self.get_today_counter() != previous)
         return self.get_today_counter()
 
     def get_in_progress_numbers(self):
