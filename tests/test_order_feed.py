@@ -41,4 +41,4 @@ class TestOrderFeed:
         order_number = main_page.make_order()
         main_page.click_feed_link()
 
-        assert int(order_number) in feed_page.wait_order_in_progress(order_number)
+        assert order_number in feed_page.wait_order_in_progress(order_number)

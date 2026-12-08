@@ -15,8 +15,8 @@ class ApiUrls:
     USER = f"{API_URL}/auth/user"
 
 
-# Разделы конструктора
+# Ингредиенты, с которыми работают тесты (по одному из каждого раздела)
 class Ingredients:
-    BUN = "Булки"
-    SAUCE = "Соусы"
-    FILLING = "Начинки"
+    BUN = "Краторная булка N-200i"
+    SAUCE = "Соус фирменный Space Sauce"
+    FILLING = "Хрустящие минеральные кольца"

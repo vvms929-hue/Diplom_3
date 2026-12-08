@@ -10,28 +10,17 @@ ORDER_NUMBER_PLACEHOLDER = "9999"  # заглушка в окне заказа, 
 # Главная страница (конструктор)
 class MainPage(BasePage):
 
-    def get_ingredient(self, section):
-        return self.find_visible(self.format_locator(MainPageLocators.FIRST_INGREDIENT_IN_SECTION, section))
-
     @allure.step("Проверяем, что открыт конструктор")
     def is_constructor_opened(self):
         return self.is_visible(MainPageLocators.CONSTRUCTOR_TITLE)
 
-    @allure.step("Получаем название первого ингредиента в разделе «{section}»")
-    def get_ingredient_name(self, section):
-        return self.get_ingredient(section).find_element(*MainPageLocators.INGREDIENT_NAME).text
+    @allure.step("Получаем счётчик ингредиента «{name}»")
+    def get_ingredient_counter(self, name):
+        return int(self.get_text(self.format_locator(MainPageLocators.INGREDIENT_COUNTER, name)))
 
-    @allure.step("Получаем счётчик первого ингредиента в разделе «{section}»")
-    def get_ingredient_counter(self, section):
-        return int(self.get_ingredient(section).find_element(*MainPageLocators.INGREDIENT_COUNTER).text)
-
-    @allure.step("Кликаем на первый ингредиент в разделе «{section}»")
-    def click_ingredient(self, section):
-        self.click_element(self.get_ingredient(section))
-
-    @allure.step("Проверяем, что окно с деталями ингредиента открыто")
-    def is_ingredient_modal_opened(self):
-        return self.is_visible(MainPageLocators.INGREDIENT_MODAL)
+    @allure.step("Кликаем на ингредиент «{name}»")
+    def click_ingredient(self, name):
+        self.click(self.format_locator(MainPageLocators.INGREDIENT, name))
 
     @allure.step("Проверяем, что окно с деталями ингредиента закрыто")
     def is_ingredient_modal_closed(self):
@@ -46,14 +35,14 @@ class MainPage(BasePage):
         self.click(MainPageLocators.MODAL_CLOSE_BUTTON)
         self.wait_modal_closed()
 
-    @allure.step("Перетаскиваем первый ингредиент из раздела «{section}» в конструктор")
-    def add_ingredient_to_burger(self, section):
-        self.drag_and_drop(self.get_ingredient(section), self.find_visible(MainPageLocators.BURGER_BASKET))
+    @allure.step("Перетаскиваем ингредиент «{name}» в конструктор")
+    def add_ingredient_to_burger(self, name):
+        self.drag_and_drop(self.format_locator(MainPageLocators.INGREDIENT, name), MainPageLocators.BURGER_BASKET)
 
-    @allure.step("Ждём, что счётчик ингредиента из раздела «{section}» изменится (было {previous})")
-    def wait_ingredient_counter_changed(self, section, previous):
-        self.wait().until(lambda driver: self.get_ingredient_counter(section) != previous)
-        return self.get_ingredient_counter(section)
+    @allure.step("Ждём, что счётчик ингредиента «{name}» изменится (было {previous})")
+    def wait_ingredient_counter_changed(self, name, previous):
+        locator = self.format_locator(MainPageLocators.INGREDIENT_COUNTER, name)
+        return int(self.wait_text_changed(locator, [str(previous)]))
 
     @allure.step("Оформляем заказ и получаем его номер")
     def make_order(self):
@@ -61,9 +50,6 @@ class MainPage(BasePage):
         self.add_ingredient_to_burger(Ingredients.FILLING)
         self.click(MainPageLocators.ORDER_BUTTON)
         self.find_visible(MainPageLocators.ORDER_MODAL)
-        self.wait().until(
-            lambda driver: self.get_text(MainPageLocators.ORDER_NUMBER) not in ("", ORDER_NUMBER_PLACEHOLDER)
-        )
-        order_number = self.get_text(MainPageLocators.ORDER_NUMBER)
+        order_number = self.wait_text_changed(MainPageLocators.ORDER_NUMBER, ["", ORDER_NUMBER_PLACEHOLDER])
         self.close_modal()
-        return order_number
+        return int(order_number)
